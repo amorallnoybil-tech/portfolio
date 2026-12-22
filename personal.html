@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Мои социальные сети и ссылки.">
+  <title>Socials — Mustang</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090a0d;--panel:#111318;--line:rgba(220,228,240,.13);--text:#f3f5f8;--muted:#9299a6;--silver:#c9d1dc;--glow:rgba(156,184,220,.16)}
+    *{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#202630 0%,#101319 32%,var(--bg) 72%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);display:grid;place-items:center;padding:34px 18px;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    .wrap{position:relative;width:min(100%,490px);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+    .top{display:flex;align-items:center;justify-content:space-between;margin:0 2px 22px;color:var(--muted);font-size:10px;letter-spacing:.23em;text-transform:uppercase}
+    .status{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:#bfcbd9;box-shadow:0 0 12px #bfcbd9}
+    .panel{border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,rgba(24,28,36,.94),rgba(13,15,20,.96));padding:34px 28px 25px;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 55px var(--glow);backdrop-filter:blur(18px)}
+    .avatar{width:76px;height:76px;border-radius:23px;display:grid;place-items:center;margin:0 auto 20px;background:linear-gradient(145deg,#e1e7ef,#7d8998 58%,#424b58);color:#11151c;font-size:28px;font-weight:850;letter-spacing:-.08em;box-shadow:0 10px 35px rgba(178,197,220,.2);transform:rotate(-5deg)}
+    h1{text-align:center;font-size:clamp(30px,8vw,39px);line-height:1;margin:0;letter-spacing:-.065em;font-weight:760}
+    .sub{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 28px;letter-spacing:.025em}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin-bottom:20px}
+    .links{display:grid;gap:10px}
+    .link{--delay:0ms;display:flex;align-items:center;gap:14px;min-height:66px;padding:11px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);color:var(--text);text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;animation:fade .55s both;animation-delay:var(--delay)}
+    .link:hover{transform:translateY(-3px);border-color:rgba(205,220,240,.42);background:rgba(190,207,230,.07);box-shadow:0 9px 28px rgba(0,0,0,.2)}
+    .symbol{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(220,230,243,.16),rgba(220,230,243,.045));border:1px solid rgba(220,230,243,.12);color:#e3e9f1;font-size:13px;font-weight:800;letter-spacing:-.04em}
+    .meta{min-width:0;display:grid;gap:3px}.name{font-size:14px;font-weight:650;letter-spacing:.01em}.handle{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .arrow{margin-left:auto;color:#8993a1;font-size:19px;transition:transform .2s}.link:hover .arrow{transform:translate(2px,-2px);color:#e5ebf4}
+    .discord{cursor:pointer;font:inherit;text-align:left;width:100%}
+    .foot{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:23px;color:#68717e;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .foot:before,.foot:after{content:"";height:1px;width:24px;background:var(--line)}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,15px);padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:#1a1e26;color:#eef2f7;font-size:12px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:420px){body{padding:20px 13px}.panel{padding:28px 17px 22px;border-radius:23px}.link{min-height:62px;padding:9px 12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><span>Personal page</span><span class="status"><i class="dot"></i> Online presence</span></div>
+    <section class="panel" aria-label="Мои социальные сети">
+      <div class="avatar" aria-hidden="true">M</div>
+      <h1>Find me online.</h1>
+      <p class="sub">Все мои социальные сети — в одном месте.</p>
+      <div class="rule"></div>
+      <nav class="links" aria-label="Социальные сети">
+        <a class="link" style="--delay:80ms" href="https://t.me/eak47" target="_blank" rel="noopener noreferrer"><span class="symbol">TG</span><span class="meta"><span class="name">Telegram</span><span class="handle">@eak47</span></span><span class="arrow">↗</span></a>
+        <a class="link" style="--delay:140ms" href="https://www.instagram.com/kar.illaa/" target="_blank" rel="noopener noreferrer"><span class="symbol">IG</span><span class="meta"><span class="name">Instagram</span><span class="handle">@kar.illaa</span></span><span class="arrow">↗</span></a>
+        <a class="link" style="--delay:200ms" href="https://www.tiktok.com/@musskt" target="_blank" rel="noopener noreferrer"><span class="symbol">TT</span><span class="meta"><span class="name">TikTok</span><span class="handle">@musskt</span></span><span class="arrow">↗</span></a>
+        <button class="link discord" style="--delay:260ms" type="button" onclick="copyDiscord()"><span class="symbol">DC</span><span class="meta"><span class="name">Discord</span><span class="handle">@opiymfan · нажми, чтобы скопировать</span></span><span class="arrow">⧉</span></button>
+        <a class="link" style="--delay:320ms" href="https://github.com/amorallnoybil-tech" target="_blank" rel="noopener noreferrer"><span class="symbol">GH</span><span class="meta"><span class="name">GitHub</span><span class="handle">@amorallnoybil-tech</span></span><span class="arrow">↗</span></a>
+        <a class="link" style="--delay:380ms" href="https://www.snapchat.com/add/mustang290109" target="_blank" rel="noopener noreferrer"><span class="symbol">SC</span><span class="meta"><span class="name">Snapchat</span><span class="handle">@mustang290109</span></span><span class="arrow">↗</span></a>
+      </nav>
+      <div class="foot">Stay connected</div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Discord username скопирован</div>
+  <script>
+    function copyDiscord(){
+      const value='@opiymfan';
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(value).then(showToast).catch(()=>fallbackCopy(value));
+      }else{fallbackCopy(value)}
+    }
+    function fallbackCopy(value){
+      const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();
+      try{document.execCommand('copy');showToast()}catch(e){document.getElementById('toast').textContent=value;showToast()}
+      el.remove();
+    }
+    function showToast(){const t=document.getElementById('toast');t.textContent='Discord username скопирован';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+  </script>
+</body>
+</html>
