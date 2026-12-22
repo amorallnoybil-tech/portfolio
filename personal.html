@@ -76,7 +76,12 @@
     @keyframes footerGlow{50%{color:#aab7c8;text-shadow:0 0 12px #b9cce633}}
     @media(hover:none){.panel{transform:none!important}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.panel{transform:none!important}}
-  </style>
+  
+/* Mobile QA refinements */
+@media(max-width:520px){.panel{width:100%;max-width:100%;min-width:0}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.link{min-width:0}.handle{overflow-wrap:anywhere}}
+@media(max-width:360px){.links{gap:8px}.link{padding:14px 8px}.title{font-size:clamp(28px,9vw,36px)}}
+
+</style>
 </head>
 <body>
   <div class="ambient one"></div><div class="ambient two"></div><div class="ambient three"></div><div class="stars"></div>
