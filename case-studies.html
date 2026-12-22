@@ -17,6 +17,11 @@ header{position:sticky;top:0;z-index:10;background:#08090de8;backdrop-filter:blu
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:700px){.wrap{width:calc(100% - 34px)}.nav{height:64px}.navlinks>a:not(.back){display:none}.hero{padding:75px 0 45px}.case{padding:58px 0}.case-head{display:block}.case-intro{margin-top:14px}.grid{grid-template-columns:1fr}.preview img{aspect-ratio:4/3}.bottom{align-items:flex-start;flex-direction:column}.nextbox{padding:28px}.foot{display:block}.foot span{display:block;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.button{transition:none}}
+
+/* Mobile QA refinements */
+@media(max-width:700px){.nav{gap:10px}.navlinks{display:flex;gap:10px;min-width:0}.navlinks a{display:inline-flex;white-space:nowrap;font-size:10px}.navlinks a:nth-of-type(n+3){display:none}.navlinks .back{flex:0 0 auto;padding:8px 9px;font-size:9px}.preview img{width:100%;height:auto}.panel{min-width:0}.button{min-height:42px}}
+@media(max-width:390px){.wrap{width:calc(100% - 28px)}.brand{font-size:12px;letter-spacing:.07em}.navlinks{gap:7px}.navlinks a{font-size:9px}.navlinks .back{padding:7px;font-size:8px}.hero h1{font-size:clamp(40px,12vw,48px)}.nextbox{padding:23px}}
+
 </style>
 </head>
 <body>
