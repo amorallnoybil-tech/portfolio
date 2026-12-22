@@ -50,6 +50,45 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media(hover:none){.cursor-aura{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:before,.hero:before,.hero h1 span,.contact:after{animation:none}.hero .eyebrow,.hero h1,.hero .lead{animation:none}.reveal{opacity:1;transform:none;filter:none}.card,.btn{transition:none}}
 
+
+/* Premium motion layer */
+html{scroll-padding-top:90px}
+body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(1px 1px at 13% 19%,#dceaff 99%,transparent),radial-gradient(1.5px 1.5px at 79% 31%,#dceaff 99%,transparent),radial-gradient(1px 1px at 43% 77%,#dceaff 99%,transparent);background-size:280px 250px;animation:aboutStars 24s linear infinite}
+.top{position:sticky;top:0;z-index:8;backdrop-filter:blur(16px);transition:box-shadow .3s,background .3s}
+.top.scrolled{background:#08090af5;box-shadow:0 12px 35px #0006}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:#dce8f8;transition:right .25s}
+.navlinks a:hover:after{right:0}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;z-index:-1;right:-150px;top:10px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#9dbbe329,transparent 68%);filter:blur(8px);animation:aboutOrb 12s ease-in-out infinite alternate}
+.hero .eyebrow,.hero h1,.hero .lead{animation:aboutRise .85s both}
+.hero h1{animation-delay:.13s}.hero .lead{animation-delay:.26s}
+.hero h1 span{display:inline-block;background-size:200% auto;animation:aboutShimmer 6s ease-in-out infinite}
+.card{position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:after{content:"";position:absolute;inset:-70% auto -70% -55%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#dceaff12,transparent);transition:left .7s}
+.card:hover{transform:translateY(-6px);border-color:#9db5d588;box-shadow:0 20px 50px #0007,0 0 25px #a9c5f012}
+.card:hover:after{left:135%}
+.card .kicker{transition:color .3s}
+.card:hover .kicker{color:#e5efff}
+.contact{position:relative;overflow:hidden;isolation:isolate;transition:border-color .3s,box-shadow .3s}
+.contact:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-150px;top:-200px;border-radius:50%;background:radial-gradient(circle,#b8d2f52b,transparent 70%);animation:aboutOrb 9s ease-in-out infinite alternate}
+.contact:hover{border-color:#a9c5e5;box-shadow:0 20px 55px #0007,0 0 30px #a9c5f014}
+.btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0005}
+.btn:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .6s}
+.btn:hover:after{left:130%}
+.back{transition:color .25s,text-shadow .25s}
+.back:hover{color:#fff;text-shadow:0 0 15px #b9d5ff88}
+.reveal{opacity:0;transform:translateY(24px);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
+.reveal.visible{opacity:1;transform:none;filter:blur(0)}
+@keyframes aboutStars{to{background-position:280px 250px}}
+@keyframes aboutOrb{to{transform:translate(-90px,110px) scale(1.25);opacity:.55}}
+@keyframes aboutRise{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes aboutShimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+@media(hover:none){.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body:before,.hero:after{animation:none}.hero .eyebrow,.hero h1,.hero .lead{animation:none}.reveal{opacity:1;transform:none;filter:none}.card,.btn{transition:none}}
+
 </style>
 </head>
 <body>
@@ -92,6 +131,17 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
  }),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
  revealItems.forEach(el=>observer.observe(el));
+}else{revealItems.forEach(el=>el.classList.add('visible'))}
+
+
+const top=document.querySelector('.top');
+function updateTop(){top.classList.toggle('scrolled',window.scrollY>12)}
+window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+const revealItems=document.querySelectorAll('.card,.contact');
+revealItems.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+ revealItems.forEach(el=>io.observe(el));
 }else{revealItems.forEach(el=>el.classList.add('visible'))}
 
 </script>
