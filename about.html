@@ -9,9 +9,51 @@
 <style>
 :root{--bg:#08090d;--panel:#141923;--line:#39465a;--text:#f5f7fb;--muted:#b4bfce;--silver:#dce6f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 8%,#52698730,transparent 36%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.top{height:74px;border-bottom:1px solid #c6d8f01c;background:#08090de8;display:flex;align-items:center}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font-weight:800;letter-spacing:.12em}.brand span{color:#b9cce7}.navlinks{display:flex;gap:22px;align-items:center;color:#c0cad8;font-size:13px}.navlinks a:hover{color:white}.lang{background:#171e29;border:1px solid #53647d;color:white;border-radius:6px;padding:8px 12px;cursor:pointer}.hero{padding:100px 0 65px}.eyebrow,.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#aebfd6}.hero h1{font-size:clamp(46px,8vw,82px);letter-spacing:-.06em;line-height:1.02;margin:20px 0}.hero h1 span{background:linear-gradient(100deg,#fff,#9eb5d3);background-clip:text;color:transparent}.lead{font-size:18px;color:var(--muted);max-width:700px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 0 85px}.card{background:linear-gradient(145deg,#1a2230,#11151d);border:1px solid var(--line);border-radius:10px;padding:28px}.card h2{font-size:21px;margin:8px 0 10px}.card p,.card li{color:var(--muted);font-size:14px}.card ul{padding-left:19px;margin-bottom:0}.wide{grid-column:1/-1}.contact{margin:0 0 80px;padding:34px;border:1px solid #60728c;border-radius:10px;background:linear-gradient(120deg,#1c2635,#10141c)}.contact h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0}.contact p{color:var(--muted)}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;padding:11px 16px;border-radius:6px;font-size:13px;font-weight:700}.primary{background:linear-gradient(120deg,#edf2fa,#aebed2);color:#111722}.secondary{border:1px solid #65758c}.footer{border-top:1px solid #ffffff14;padding:22px 0;color:#929eae;font-size:12px}.back{color:#d9e6f7}@media(max-width:650px){.hero{padding:72px 0 40px}.grid{grid-template-columns:1fr;padding-bottom:55px}.wide{grid-column:auto}.navlinks{gap:12px}.navlinks a:not(:first-child){display:none}.card{padding:23px}.contact{padding:25px}}
+
+/* Premium motion system */
+html{scroll-padding-top:88px}
+body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(1px 1px at 13% 21%,#e0edff 99%,transparent),radial-gradient(1px 1px at 72% 36%,#dceaff 99%,transparent),radial-gradient(1px 1px at 43% 83%,#dceaff 99%,transparent),radial-gradient(1.5px 1.5px at 88% 76%,#dceaff 99%,transparent);background-size:290px 250px;animation:starsSlide 25s linear infinite}
+.scroll-progress{position:fixed;left:0;top:0;width:0;height:2px;z-index:30;background:linear-gradient(90deg,#8299b8,#f5f8ff,#8299b8);box-shadow:0 0 13px #b8d4fa99}
+.cursor-aura{position:fixed;z-index:-1;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#b6d2f515,transparent 68%);transform:translate(-50%,-50%)}
+.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);transition:box-shadow .3s,border-color .3s,background .3s}
+.top.scrolled{background:#08090af5;border-color:#c6d8f044;box-shadow:0 12px 35px #0006}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:#dce8f8;transition:right .25s}
+.navlinks a:hover:after{right:0}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-240px;top:-210px;border-radius:50%;background:radial-gradient(circle,#9bbce52b,transparent 68%);animation:heroOrb 12s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.16;pointer-events:none;background-image:linear-gradient(#b9d0ef0d 1px,transparent 1px),linear-gradient(90deg,#b9d0ef0d 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.hero .eyebrow,.hero h1,.hero .lead{animation:riseIn .9s both}
+.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.24s}
+.hero h1 span{background-size:200% auto;animation:textGlow 6s ease-in-out infinite}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:after{content:"";position:absolute;top:-80%;left:-70%;width:40%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#dceaff0c,transparent);transition:left .7s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:#9bb6d588;box-shadow:0 20px 55px #0007,0 0 28px #a9c5f012}
+.card:hover:after{left:140%}
+.card h2{transition:transform .3s,color .3s}
+.card:hover h2{transform:translateX(3px);color:#fff}
+.contact{position:relative;overflow:hidden;isolation:isolate;transition:border-color .3s,box-shadow .3s}
+.contact:after{content:"";position:absolute;z-index:-1;width:350px;height:350px;right:-150px;top:-190px;border-radius:50%;background:radial-gradient(circle,#c4dcff24,transparent 70%);animation:contactFloat 9s ease-in-out infinite alternate}
+.contact:hover{border-color:#a9c5e5;box-shadow:0 20px 65px #0006,0 0 30px #a9c5f014}
+.btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px #a9c5e52b}
+.btn:after{content:"";position:absolute;top:-80%;bottom:-80%;left:-45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .6s}
+.btn:hover:after{left:130%}
+.reveal{opacity:0;transform:translateY(25px);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
+.reveal.visible{opacity:1;transform:none;filter:blur(0)}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes starsSlide{to{background-position:290px 250px}}
+@keyframes heroOrb{to{transform:translate(-90px,80px) scale(1.2);opacity:.55}}
+@keyframes textGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@keyframes contactFloat{to{transform:translate(-80px,100px) scale(1.25);opacity:.5}}
+@media(hover:none){.cursor-aura{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:before,.hero:before,.hero h1 span,.contact:after{animation:none}.hero .eyebrow,.hero h1,.hero .lead{animation:none}.reveal{opacity:1;transform:none;filter:none}.card,.btn{transition:none}}
+
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div><div class="cursor-aura" aria-hidden="true"></div>
 <header class="top"><div class="wrap nav"><a class="brand" href="./">DEV<span>／</span>PORTFOLIO</a><nav class="navlinks"><a href="./" data-uk="Головна" data-en="Home">Головна</a><a href="./#projects" data-uk="Проєкти" data-en="Projects">Проєкти</a><button class="lang" id="lang" type="button">EN</button></nav></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="eyebrow" data-uk="Про мене / незалежна веброзробка" data-en="About / independent web development">Про мене / незалежна веброзробка</div><h1 data-uk="Створюю цифрові <span>рішення.</span>" data-en="Building digital <span>experiences.</span>">Створюю цифрові <span>рішення.</span></h1><p class="lead" data-uk="Я незалежний веброзробник. Створюю сучасні сайти для бізнесу: від лендінгів і презентаційних сторінок до каталогів та інтернет-магазинів. У роботі поєдную виразний дизайн, зрозумілу структуру й адаптивність." data-en="I'm an independent web developer creating modern websites for businesses — from landing pages and company websites to catalogues and online stores. My approach combines distinctive design, clear structure and responsive development.">Я незалежний веброзробник. Створюю сучасні сайти для бізнесу: від лендінгів і презентаційних сторінок до каталогів та інтернет-магазинів. У роботі поєдную виразний дизайн, зрозумілу структуру й адаптивність.</p></div></section>
@@ -27,5 +69,30 @@
 <footer class="footer"><div class="wrap"><a class="back" href="./" data-uk="← На головну" data-en="← Back home">← На головну</a></div></footer>
 <script>
 const button=document.getElementById('lang');let language='uk';button.addEventListener('click',()=>{language=language==='uk'?'en':'uk';document.documentElement.lang=language;document.querySelectorAll('[data-uk]').forEach(el=>{el.innerHTML=el.dataset[language]});button.textContent=language==='uk'?'EN':'UA'});
+
+const progress=document.querySelector('.scroll-progress');
+const header=document.querySelector('.top');
+const aura=document.querySelector('.cursor-aura');
+let pending=false;
+function updatePageMotion(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?window.scrollY/max*100:0)+'%';
+ header.classList.toggle('scrolled',window.scrollY>10);
+ pending=false;
+}
+window.addEventListener('scroll',()=>{if(!pending){requestAnimationFrame(updatePageMotion);pending=true}},{passive:true});
+updatePageMotion();
+if(aura&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ window.addEventListener('pointermove',e=>{aura.style.left=e.clientX+'px';aura.style.top=e.clientY+'px'},{passive:true});
+}
+const revealItems=document.querySelectorAll('.grid .card,.contact');
+revealItems.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%2*90)+'ms'});
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+ revealItems.forEach(el=>observer.observe(el));
+}else{revealItems.forEach(el=>el.classList.add('visible'))}
+
 </script>
 </body></html>
