@@ -50,7 +50,32 @@
     @keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px #b9d1ef}}
     @keyframes float{50%{transform:translateY(-5px) rotate(-2deg)}}
     @media(max-width:420px){body{padding:20px 13px}.panel{padding:29px 16px 22px;border-radius:25px}.links{gap:9px}.link{min-height:108px;border-radius:15px}.handle{font-size:10px}.iconbox{width:45px;height:45px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    /* Extra motion layer */
+    body{background-size:180% 180%;animation:pageGlow 18s ease-in-out infinite alternate}
+    .panel{transform-style:preserve-3d;transition:transform .22s ease,box-shadow .35s ease}
+    .panel:after{content:"";position:absolute;inset:-60% -80%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#dceaff0b 49%,#ffffff13 50%,#dceaff0b 51%,transparent 58%);transform:translateX(-45%) rotate(8deg);animation:panelSweep 9s ease-in-out infinite}
+    .panel>*{position:relative;z-index:1}
+    .avatar{position:relative}
+    .avatar:after{content:"";position:absolute;inset:-7px;border:1px solid #dce8f533;border-radius:29px;animation:avatarRing 3.8s ease-in-out infinite}
+    h1{animation:titleReveal 1s .2s both}
+    .sub{animation:titleReveal 1s .38s both}
+    .rule{background-size:200% 100%;animation:lineFlow 5s linear infinite}
+    .link{overflow:hidden}
+    .link:after{content:"";position:absolute;top:-80%;left:-80%;width:45%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff0d,transparent);transition:left .65s ease;pointer-events:none}
+    .link:hover:after{left:140%}
+    .iconbox{animation:iconBreathe 4.5s ease-in-out infinite;animation-delay:var(--delay)}
+    .link:nth-child(2n) .iconbox{animation-direction:alternate}
+    .foot{animation:footerGlow 4s ease-in-out infinite}
+    .ambient{will-change:transform}
+    @keyframes pageGlow{from{background-position:0% 35%}to{background-position:100% 65%}}
+    @keyframes panelSweep{0%,65%{transform:translateX(-55%) rotate(8deg);opacity:0}78%{opacity:1}100%{transform:translateX(55%) rotate(8deg);opacity:0}}
+    @keyframes avatarRing{0%,100%{transform:scale(.96);opacity:.25}50%{transform:scale(1.12);opacity:.8}}
+    @keyframes titleReveal{from{opacity:0;transform:translateY(9px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+    @keyframes lineFlow{to{background-position:200% 0}}
+    @keyframes iconBreathe{0%,100%{box-shadow:inset 0 1px #ffffff14,0 0 0 #c8dcf500}50%{box-shadow:inset 0 1px #ffffff14,0 0 17px #c8dcf51a}}
+    @keyframes footerGlow{50%{color:#aab7c8;text-shadow:0 0 12px #b9cce633}}
+    @media(hover:none){.panel{transform:none!important}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.panel{transform:none!important}}
   </style>
 </head>
 <body>
@@ -75,6 +100,19 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite">Discord username скопирован</div>
   <script>
+    const panel=document.querySelector('.panel');
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(panel&&!reduceMotion&&window.matchMedia('(hover:hover)').matches){
+      panel.addEventListener('pointermove',e=>{
+        const r=panel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        panel.style.transform='perspective(1000px) rotateX('+(-y*2.2)+'deg) rotateY('+(x*2.8)+'deg)';
+        panel.style.boxShadow=(x*8)+'px '+(y*8+30)+'px 100px #0009,0 0 65px #9ebce51a,inset 0 1px #ffffff0b';
+      });
+      panel.addEventListener('pointerleave',()=>{panel.style.transform='';panel.style.boxShadow=''});
+    }
+    document.querySelectorAll('.link').forEach((el,i)=>{
+      el.addEventListener('pointerenter',()=>{if(!reduceMotion)el.style.setProperty('--hover-index',i)});
+    });
     function copyDiscord(){const value='@opiymfan';if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(showToast).catch(()=>fallbackCopy(value))}else{fallbackCopy(value)}}
     function fallbackCopy(value){const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();try{document.execCommand('copy');showToast()}catch(e){const t=document.getElementById('toast');t.textContent=value;showToast()}el.remove()}
     function showToast(){const t=document.getElementById('toast');t.textContent='Discord username скопирован';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
