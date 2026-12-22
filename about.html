@@ -89,6 +89,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media(hover:none){.card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body:before,.hero:after{animation:none}.hero .eyebrow,.hero h1,.hero .lead{animation:none}.reveal{opacity:1;transform:none;filter:none}.card,.btn{transition:none}}
 
+
+/* Mobile QA refinements */
+@media(max-width:650px){.nav{gap:12px}.navlinks{display:flex;align-items:center;gap:12px}.navlinks a{display:inline-flex!important;white-space:nowrap;font-size:11px}.navlinks .lang{flex:0 0 auto;padding:8px 10px}.brand{font-size:13px;letter-spacing:.07em}.grid{min-width:0}.card{min-width:0}.contact .actions{display:flex;flex-wrap:wrap}}
+@media(max-width:390px){.wrap{width:calc(100% - 28px)}.brand{font-size:11px}.navlinks{gap:8px}.navlinks a{font-size:10px}.navlinks .lang{font-size:10px;padding:7px 8px}.hero h1{font-size:clamp(42px,12vw,52px)}.card{padding:19px}}
+
 </style>
 </head>
 <body>
