@@ -101,6 +101,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media(hover:none){.pointer-glow{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:before{animation:none}.reveal{opacity:1;transform:none;filter:none}.hero .eyebrow,.hero h1,.hero .lead,.hero .actions,.hero-foot{animation:none}.project,.service,.step,.btn{transition:none}}
 
+
+/* Mobile QA refinements */
+@media(max-width:760px){.nav{gap:10px}.links{display:flex;gap:12px;min-width:0}.links a{display:inline-flex;white-space:nowrap;font-size:11px}.links a:nth-of-type(n+3){display:none}.links .lang{flex:0 0 auto;padding:8px 10px}.section-head{gap:12px}.project-info{min-width:0}.project-shot{width:100%;height:auto;aspect-ratio:16/10;min-height:0}.project-visual{min-width:0}.project-details span{line-height:1.45}.contact-actions{gap:9px}.contact-actions .btn{margin-top:12px}}
+@media(max-width:420px){.wrap{width:calc(100% - 28px)}.brand{font-size:14px;letter-spacing:.08em}.links{gap:9px}.links a{font-size:10px}.links .lang{font-size:10px;padding:7px 8px}.hero h1{font-size:clamp(40px,12vw,48px)}.hero-foot{font-size:9px}.project-info{padding:22px}.contact{padding:24px}.contact-actions{display:grid;grid-template-columns:1fr 1fr}.contact-actions .btn{padding:12px 8px}}
+
 </style>
 </head>
 <body>
