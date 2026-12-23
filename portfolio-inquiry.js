@@ -92,7 +92,7 @@
         if (!response.ok || !result.success) throw new Error(result.error || "Could not send your request.");
         form.reset();
         status.style.color = "#9bd6ad";
-        status.textContent = "Request sent. Your details have been saved; we’ll contact you by email.";
+        status.textContent = "Request saved successfully. Your details are now in the project inbox.";
         submit.textContent = "Sent ✓";
       } catch (error) {
         status.style.color = "#ffb1a8";
