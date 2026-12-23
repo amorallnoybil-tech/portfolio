@@ -91,8 +91,16 @@
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.error || "Could not send your request.");
         form.reset();
-        status.style.color = "#9bd6ad";
-        status.textContent = "Request saved successfully. Your details are now in the project inbox.";
+        if (result.notification === "sent") {
+          status.style.color = "#9bd6ad";
+          status.textContent = "Request saved and email notification sent successfully.";
+        } else if (result.notification === "not_configured") {
+          status.style.color = "#ffd38a";
+          status.textContent = "Request saved, but email notifications are not configured yet.";
+        } else {
+          status.style.color = "#ffd38a";
+          status.textContent = "Request saved, but the email notification could not be sent. Please use the contact details on the site.";
+        }
         submit.textContent = "Sent ✓";
       } catch (error) {
         status.style.color = "#ffb1a8";
